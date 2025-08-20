@@ -56,5 +56,27 @@ for filepath in filepaths:
                  border=1)
         pdf.ln(8)
 
+    total_sum = df["total_price"].sum()
+
+    pdf.set_font(family="Times", size=10)
+    pdf.set_text_color(80, 80, 80)
+    pdf.cell(w=30, h=8, text="", border=1)
+    pdf.cell(w=50, h=8, text="", border=1)
+    pdf.cell(w=40, h=8, text="", border=1)
+    pdf.cell(w=30, h=8, text="", border=1)
+    pdf.cell(w=30, h=8, text=str(total_sum), border=1)
+    pdf.ln(8)
+
+    # Add total sum sentence
+    pdf.set_font(family="Times", size=10)
+    pdf.cell(w=30, h=8, text=f"The total price is {total_sum}")
+    pdf.ln(8)
+
+    # Add company name and logo
+    pdf.set_font(family="Times", size=14, style="B")
+    pdf.cell(w=25, h=8, text=f"PythonHow", )
+    pdf.image("pythonhow.png", w=10)
+
+
 
     pdf.output(f"PDFs/{filename}.pdf")
